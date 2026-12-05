@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teach, Don't Tell — Binary Search Learning Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a class="nav-brand" href="/">
+          <span class="brand-mark" aria-hidden="true">BS</span>
+          <span class="brand-text-group">
+            <span class="brand-name">Teach, Don't Tell</span>
+            <span class="brand-tag">Binary Search Studio</span>
+          </span>
+        </a>
+        <button
+          id="nav-toggle-btn"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav-links"
+        >
+          Menu
+        </button>
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a class="nav-link is-active" href="/" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="/learn">Learn</a></li>
+          <li><a class="nav-link" href="/visualizer">Visualizer</a></li>
+          <li><a class="nav-link" href="/thinkfirst">ThinkFirst AI</a></li>
+          <li><a class="nav-link" href="/practice">Practice</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main-content" class="page-container">
+      <section class="hero-grid" aria-labelledby="hero-heading">
+        <div>
+          <p class="eyebrow">PromptWars · Binary Search Learning Companion</p>
+          <h1 id="hero-heading" class="editorial-h1">
+            Master Binary Search by reasoning—not by copying answers.
+          </h1>
+          <p class="editorial-lead">
+            <strong>Teach, Don't Tell</strong> pairs an interactive, deterministic Binary Search visualizer with a Socratic AI coach. Explore how <code>low</code>, <code>mid</code>, and <code>high</code> halve a sorted array in <code>O(log n)</code> time—without spoilers.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/practice">Start Official Challenge</a>
+            <a class="btn btn-secondary" href="/visualizer">Explore Visualizer</a>
+            <a class="btn btn-outline" href="/thinkfirst">Open ThinkFirst AI</a>
+          </div>
+        </div>
+
+        <section class="visualizer-panel" aria-label="Interactive Binary Search Hero Preview">
+          <div class="visualizer-header">
+            <div>
+              <h2 class="visualizer-title">Live Preview · Finding Target 31</h2>
+              <p id="hero-narration" class="viz-narration" aria-live="polite">
+                Initial range [0, 8] — click Step or Play to watch the search space halve.
+              </p>
+            </div>
+            <div class="viz-controls">
+              <button id="hero-step-btn" type="button" class="btn btn-viz btn-viz-primary">
+                Next Step
+              </button>
+              <button id="hero-play-btn" type="button" class="btn btn-viz">
+                Play Trace
+              </button>
+              <button id="hero-reset-btn" type="button" class="btn btn-viz">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="viz-range-meter">
+            <div class="viz-range-label-row">
+              <span>Active Search Space</span>
+              <span id="hero-space-pct">100% remaining</span>
+            </div>
+            <div class="viz-space-track" aria-hidden="true">
+              <div id="hero-space-bar" class="viz-space-active" style="left: 0%; width: 100%;"></div>
+            </div>
+          </div>
+
+          <div id="hero-array-cells" class="array-cells" role="list" aria-label="Official sorted array"></div>
+
+          <div class="viz-telemetry">
+            <div class="telemetry-item">
+              <span class="telemetry-label">Low / Mid / High</span>
+              <strong id="hero-pointers" class="telemetry-value">0 / — / 8</strong>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Comparison</span>
+              <strong id="hero-comparison" class="telemetry-value">Ready</strong>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Inspected</span>
+              <strong id="hero-inspected" class="telemetry-value">0 / 3</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section aria-labelledby="pillars-heading">
+        <h2 id="pillars-heading" class="section-eyebrow">Four-Stage Learning Studio</h2>
+        <div class="hero-pillars">
+          <article class="pillar-card">
+            <span class="difficulty-pill" style="align-self: flex-start;">01 · Learn</span>
+            <h3 class="card-title">Binary Search Foundations</h3>
+            <p class="body-copy">
+              Visual diagrams for the sorted-array invariant, midpoint math, pointer updates, and <code>O(log n)</code> halving intuition.
+            </p>
+            <a class="pillar-link" href="/learn">Read the Guide →</a>
+          </article>
+
+          <article class="pillar-card">
+            <span class="difficulty-pill" style="align-self: flex-start;">02 · Visualize</span>
+            <h3 class="card-title">Deterministic Step Explorer</h3>
+            <p class="body-copy">
+              Step forward, backward, or replay pointer transitions on official, practice, or custom sorted arrays—including absent targets.
+            </p>
+            <a class="pillar-link" href="/visualizer">Open Visualizer →</a>
+          </article>
+
+          <article class="pillar-card">
+            <span class="difficulty-pill" style="align-self: flex-start;">03 · ThinkFirst AI</span>
+            <h3 class="card-title">Socratic Reasoning Coach</h3>
+            <p class="body-copy">
+              Answer one guiding Binary Search question at a time. Five wrong attempts unlock explicit step or full-solution choices.
+            </p>
+            <a class="pillar-link" href="/thinkfirst">Start ThinkFirst →</a>
+          </article>
+
+          <article class="pillar-card">
+            <span class="difficulty-pill" style="align-self: flex-start;">04 · Practice</span>
+            <h3 class="card-title">Official &amp; Practice Runs</h3>
+            <p class="body-copy">
+              Complete the official 3-turn, 2-hint Hackathon Challenge or test your trace on Beginner, Intermediate, Advanced, and Custom arrays.
+            </p>
+            <a class="pillar-link" href="/practice">Go to Practice →</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Teach, Don't Tell · Binary Search Learning Companion</span>
+        <span>No personal learner data is collected or stored.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/home.js"></script>
+  </body>
+</html>

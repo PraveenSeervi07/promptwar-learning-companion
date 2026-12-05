@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ThinkFirst AI (Binary Search) — Teach, Don't Tell</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to ThinkFirst AI</a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a class="nav-brand" href="/">
+          <span class="brand-mark" aria-hidden="true">BS</span>
+          <span class="brand-text-group">
+            <span class="brand-name">Teach, Don't Tell</span>
+            <span class="brand-tag">Binary Search Studio</span>
+          </span>
+        </a>
+        <button
+          id="nav-toggle-btn"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav-links"
+        >
+          Menu
+        </button>
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a class="nav-link" href="/">Home</a></li>
+          <li><a class="nav-link" href="/learn">Learn</a></li>
+          <li><a class="nav-link" href="/visualizer">Visualizer</a></li>
+          <li><a class="nav-link is-active" href="/thinkfirst" aria-current="page">ThinkFirst AI</a></li>
+          <li><a class="nav-link" href="/practice">Practice</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main-content" class="page-container">
+      <header style="margin-bottom: 1.25rem;">
+        <p class="eyebrow">Binary Search Socratic Coach · 5-Attempt Gate</p>
+        <h1 class="editorial-h1">ThinkFirst AI</h1>
+        <p class="editorial-lead">
+          Reason through Binary Search problems step by step. ThinkFirst AI asks one guiding question at a time—and never reveals answers automatically.
+        </p>
+      </header>
+
+      <section class="card tf-setup-card" aria-labelledby="tf-setup-heading" style="margin-bottom: 1.15rem;">
+        <div class="card-header">
+          <div>
+            <span class="mode-badge mode-official">Binary Search Only</span>
+            <h2 id="tf-setup-heading" class="card-title" style="margin-top: 0.35rem;">
+              Choose or Enter a Binary Search Problem
+            </h2>
+          </div>
+          <button id="tf-new-session-btn" type="button" class="btn btn-secondary" hidden>
+            New Problem
+          </button>
+        </div>
+        <div id="tf-starter-list" class="tf-starter-row" role="group" aria-label="Binary Search starter problems"></div>
+        <form id="tf-start-form" class="composer" novalidate>
+          <label for="tf-problem-input" class="composer-label">
+            Binary Search Problem Statement
+          </label>
+          <textarea
+            id="tf-problem-input"
+            rows="3"
+            maxlength="2000"
+            placeholder="Enter a Binary Search problem (sorted array search, pointer updates, boundary conditions, or O(log n) reasoning)..."
+          ></textarea>
+          <div class="composer-footer">
+            <button id="tf-start-btn" type="submit" class="btn btn-primary">
+              Start ThinkFirst Session
+            </button>
+            <span id="tf-provider-badge" class="status-pill status-neutral">AI Provider: Ready</span>
+          </div>
+          <p id="tf-start-error" class="error-text" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <div id="tf-session-panel" class="tf-session-panel" hidden>
+        <section class="card tf-progress-card" aria-label="ThinkFirst step and attempt progress">
+          <div class="card-header">
+            <div>
+              <span class="mode-badge mode-practice">Active Session</span>
+              <h2 id="tf-problem-title" class="workspace-title" style="margin-top: 0.25rem;"></h2>
+            </div>
+            <div class="tutor-header-controls">
+              <span id="tf-step-counter" class="meta-tag">Step 1 of 3</span>
+              <label for="tf-language-select" class="language-label">
+                Language
+                <select id="tf-language-select" class="select-input">
+                  <option value="english" selected>English</option>
+                  <option value="hinglish">Simple Hinglish</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <p id="tf-problem-objective" class="body-copy"></p>
+          <div class="tf-wrong-meter">
+            <div class="limit-row">
+              <span class="limit-label">Current Step Wrong Attempts</span>
+              <strong id="tf-wrong-counter" class="limit-value">0 / 5</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="tf-wrong-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="tf-steps-columns">
+            <div>
+              <h3 class="block-heading">Completed Steps</h3>
+              <ul id="tf-completed-list" class="feedback-list"></ul>
+            </div>
+            <div>
+              <h3 class="block-heading">Remaining Steps</h3>
+              <ul id="tf-remaining-list" class="feedback-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="card dialogue-card" aria-labelledby="tf-dialogue-heading">
+          <div class="card-header">
+            <div>
+              <span id="tf-current-step-badge" class="difficulty-badge">Step 1</span>
+              <h2 id="tf-dialogue-heading" class="card-title" style="margin-top: 0.25rem;">
+                Current Guiding Question
+              </h2>
+            </div>
+            <span id="tf-session-status" class="status-pill status-active">Reasoning</span>
+          </div>
+
+          <div class="editorial-prompt-card" style="margin-bottom: 0.85rem;">
+            <p id="tf-guiding-question" class="prompt-copy"></p>
+          </div>
+
+          <div
+            id="tf-history-log"
+            class="conversation-log"
+            role="log"
+            aria-live="polite"
+            aria-label="ThinkFirst reasoning history"
+          ></div>
+
+          <div id="tf-loading" class="loading-row" role="status" hidden>
+            <span class="loading-dot" aria-hidden="true"></span>
+            <span>Evaluating your reasoning...</span>
+          </div>
+
+          <div id="tf-reveal-gate" class="tf-reveal-gate" hidden>
+            <p class="tf-gate-title">
+              You have made 5 incorrect attempts on this step. Choose how you want to proceed:
+            </p>
+            <div class="composer-actions">
+              <button id="tf-reveal-step-btn" type="button" class="btn btn-secondary">
+                Option A — Reveal Current Step
+              </button>
+              <button id="tf-reveal-solution-btn" type="button" class="btn btn-outline">
+                Option B — Reveal Complete Solution
+              </button>
+              <button id="tf-continue-btn" type="button" class="btn btn-primary">
+                Option C — Continue Trying
+              </button>
+            </div>
+          </div>
+
+          <form id="tf-turn-form" class="composer" novalidate>
+            <label for="tf-response-input" class="composer-label">Your Reasoning</label>
+            <textarea
+              id="tf-response-input"
+              rows="3"
+              maxlength="2000"
+              placeholder="Explain your Binary Search reasoning for the current guiding question..."
+            ></textarea>
+            <div class="composer-footer">
+              <button id="tf-submit-btn" type="submit" class="btn btn-primary">
+                Submit Reasoning
+              </button>
+              <span class="shortcut-hint">Ctrl/Cmd + Enter to submit</span>
+            </div>
+            <p id="tf-turn-error" class="error-text" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section id="tf-revealed-steps-card" class="card" hidden>
+          <h2 class="card-title">Revealed Step Explanations</h2>
+          <ol id="tf-revealed-steps-list" class="steps-list" style="margin-top: 0.5rem;"></ol>
+        </section>
+
+        <section id="tf-solution-card" class="card assessment-card" hidden>
+          <div class="card-header">
+            <h2 class="card-title">Session Summary &amp; Solution</h2>
+            <span id="tf-complete-badge" class="understanding-badge badge-demonstrated">Complete</span>
+          </div>
+          <p id="tf-final-summary" class="body-copy"></p>
+          <div id="tf-misconceptions-wrap" class="assessment-block" hidden>
+            <h3 class="block-heading">Observed Misconceptions</h3>
+            <ul id="tf-misconceptions-list" class="feedback-list"></ul>
+          </div>
+          <div id="tf-full-solution-wrap" class="assessment-block" hidden>
+            <h3 class="block-heading">Problem Understanding</h3>
+            <p id="tf-sol-understanding" class="body-copy"></p>
+            <h3 class="block-heading" style="margin-top: 0.65rem;">Approach</h3>
+            <p id="tf-sol-approach" class="body-copy"></p>
+            <h3 class="block-heading" style="margin-top: 0.65rem;">Step-by-Step Reasoning</h3>
+            <ol id="tf-sol-reasoning" class="steps-list"></ol>
+            <h3 class="block-heading" style="margin-top: 0.65rem;">Algorithm</h3>
+            <ol id="tf-sol-algorithm" class="steps-list"></ol>
+            <h3 class="block-heading" style="margin-top: 0.65rem;">Code</h3>
+            <pre id="tf-sol-code" class="tf-code-block"></pre>
+            <p id="tf-sol-complexity" class="meta-tag" style="margin-top: 0.5rem;"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Teach, Don't Tell · Binary Search Learning Companion</span>
+        <span>No personal learner data is collected or stored.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/thinkfirst.js"></script>
+  </body>
+</html>

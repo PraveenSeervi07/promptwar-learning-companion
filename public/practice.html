@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practice &amp; Official Challenge — Teach, Don't Tell</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#tutor-workspace">Skip to practice workspace</a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a class="nav-brand" href="/">
+          <span class="brand-mark" aria-hidden="true">BS</span>
+          <span class="brand-text-group">
+            <span class="brand-name">Teach, Don't Tell</span>
+            <span class="brand-tag">Binary Search Studio</span>
+          </span>
+        </a>
+        <button
+          id="nav-toggle-btn"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav-links"
+        >
+          Menu
+        </button>
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a class="nav-link" href="/">Home</a></li>
+          <li><a class="nav-link" href="/learn">Learn</a></li>
+          <li><a class="nav-link" href="/visualizer">Visualizer</a></li>
+          <li><a class="nav-link" href="/thinkfirst">ThinkFirst AI</a></li>
+          <li><a class="nav-link is-active" href="/practice" aria-current="page">Practice</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="studio-shell">
+      <aside class="studio-sidebar" aria-label="Binary Search Challenge Library">
+        <section class="sidebar-section">
+          <h2 class="sidebar-heading">Challenge Library</h2>
+
+          <div class="mode-group">
+            <p class="mode-label">Official Mode</p>
+            <div id="official-challenge-list" class="challenge-list" role="list"></div>
+          </div>
+
+          <div class="mode-group">
+            <p class="mode-label">Practice Mode</p>
+            <div id="practice-challenge-list" class="challenge-list" role="list"></div>
+          </div>
+
+          <div class="mode-group">
+            <p class="mode-label">Custom Challenge Builder</p>
+            <form id="custom-challenge-form" class="custom-builder" novalidate>
+              <label for="custom-array-input" class="field-label">
+                Sorted Array (unique, ascending)
+              </label>
+              <input
+                id="custom-array-input"
+                type="text"
+                class="text-input"
+                placeholder="e.g. 2, 7, 11, 19, 25, 34"
+                autocomplete="off"
+              />
+              <label for="custom-target-input" class="field-label">Target Value</label>
+              <input
+                id="custom-target-input"
+                type="text"
+                class="text-input"
+                placeholder="e.g. 19"
+                autocomplete="off"
+              />
+              <button id="custom-build-btn" type="submit" class="btn btn-secondary btn-full">
+                Build &amp; Start Session
+              </button>
+              <p id="custom-error" class="error-text" role="alert" hidden></p>
+            </form>
+          </div>
+        </section>
+      </aside>
+
+      <div class="studio-main-wrap">
+        <header class="workspace-header">
+          <div class="workspace-title-block">
+            <div class="title-badges">
+              <span id="challenge-mode-badge" class="mode-badge mode-official">
+                Hackathon Challenge
+              </span>
+              <span id="challenge-difficulty-badge" class="difficulty-badge">Official</span>
+            </div>
+            <h1 id="practice-title" class="workspace-title">
+              Trace Binary Search on a Sorted Array
+            </h1>
+          </div>
+
+          <div class="workspace-actions">
+            <span class="meta-tag" id="practice-bounds">low = 0, high = 8</span>
+            <span class="target-pill" id="practice-target">Target: 31</span>
+            <span id="provider-badge" class="status-pill status-neutral" aria-live="polite">
+              AI Provider: Ready
+            </span>
+            <button id="new-run-btn" type="button" class="btn btn-secondary">
+              Start New Run
+            </button>
+          </div>
+        </header>
+
+        <main id="tutor-workspace" class="workspace-content">
+          <section class="editorial-prompt-card" aria-labelledby="prompt-heading">
+            <h2 id="prompt-heading" class="section-eyebrow">Active Challenge</h2>
+            <p id="practice-prompt" class="prompt-copy"></p>
+          </section>
+
+          <section class="visualizer-panel" aria-label="Active array preview">
+            <div class="visualizer-header">
+              <div>
+                <h2 class="visualizer-title">Array Reference</h2>
+                <p class="viz-narration">
+                  Use the indices below in your trace. Need step-by-step playback? Open the <a href="/visualizer" style="color: #ddd6fe;">Visualizer</a>.
+                </p>
+              </div>
+              <span id="practice-array-meta" class="meta-tag">9 elements · 0-indexed</span>
+            </div>
+            <div id="practice-array-cells" class="array-cells" role="list"></div>
+          </section>
+
+          <section class="card limits-bar" aria-label="Run progress and official limits">
+            <div class="limit-item">
+              <div class="limit-row">
+                <span class="limit-label">Learner Turns</span>
+                <strong id="turns-counter" class="limit-value">0 / 3</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div id="turns-bar" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="limit-item">
+              <div class="limit-row">
+                <span class="limit-label">Progressive Hints</span>
+                <strong id="hints-counter" class="limit-value">0 / 2</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div id="hints-bar" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="limit-item">
+              <div class="limit-row">
+                <span class="limit-label">Clarifications</span>
+                <strong id="clarifications-counter" class="limit-value">0 / 1</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div id="clarifications-bar" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card dialogue-card" aria-labelledby="tutor-heading">
+            <div class="card-header">
+              <h2 id="tutor-heading" class="card-title">Socratic AI Tutor</h2>
+              <div class="tutor-header-controls">
+                <label for="language-select" class="language-label">
+                  Language
+                  <select id="language-select" class="select-input">
+                    <option value="english" selected>English</option>
+                    <option value="hinglish">Simple Hinglish</option>
+                  </select>
+                </label>
+                <span id="run-status-pill" class="status-pill status-active">In Progress</span>
+              </div>
+            </div>
+
+            <div
+              id="conversation-log"
+              class="conversation-log"
+              role="log"
+              aria-live="polite"
+              aria-label="Tutor conversation"
+            ></div>
+
+            <div id="loading-indicator" class="loading-row" role="status" hidden>
+              <span class="loading-dot" aria-hidden="true"></span>
+              <span>Evaluating your reasoning...</span>
+            </div>
+
+            <form id="learner-form" class="composer" novalidate>
+              <div class="composer-header">
+                <label for="learner-input" class="composer-label">
+                  Explain your Binary Search trace step by step
+                </label>
+                <span id="char-counter" class="char-counter">0 / 2000</span>
+              </div>
+              <textarea
+                id="learner-input"
+                name="message"
+                rows="3"
+                maxlength="2000"
+                placeholder="Example: Start with low = 0, high = 8, so mid = 4 and array[4] = 23..."
+              ></textarea>
+              <div class="composer-footer">
+                <div class="composer-actions">
+                  <button id="submit-btn" type="submit" class="btn btn-primary">
+                    Submit Response
+                  </button>
+                  <button id="ask-doubt-btn" type="button" class="btn btn-secondary">
+                    Ask a Doubt
+                  </button>
+                  <button id="request-hint-btn" type="button" class="btn btn-secondary">
+                    Request a Hint
+                  </button>
+                  <button id="show-solution-btn" type="button" class="btn btn-outline">
+                    Show Solution
+                  </button>
+                </div>
+                <span class="shortcut-hint">Ctrl/Cmd + Enter to submit</span>
+              </div>
+              <p id="form-error" class="error-text" role="alert" hidden></p>
+            </form>
+          </section>
+
+          <section
+            id="assessment-card"
+            class="card assessment-card"
+            aria-labelledby="assessment-heading"
+            aria-live="polite"
+            hidden
+          >
+            <div class="card-header">
+              <h2 id="assessment-heading" class="card-title">Session Summary &amp; Assessment</h2>
+              <span id="understanding-badge" class="understanding-badge"></span>
+            </div>
+
+            <div class="assessment-block">
+              <h3 class="block-heading">Trace Summary</h3>
+              <p id="assessment-summary" class="body-copy"></p>
+            </div>
+
+            <div class="assessment-columns">
+              <div id="strengths-block" class="assessment-block" hidden>
+                <h3 class="block-heading">Observed Strengths</h3>
+                <ul id="strengths-list" class="feedback-list"></ul>
+              </div>
+              <div id="misconceptions-block" class="assessment-block" hidden>
+                <h3 class="block-heading">Misconceptions to Review</h3>
+                <ul id="misconceptions-list" class="feedback-list"></ul>
+              </div>
+              <div id="hints-used-block" class="assessment-block" hidden>
+                <h3 class="block-heading">Hints Used</h3>
+                <ul id="hints-used-list" class="feedback-list"></ul>
+              </div>
+            </div>
+
+            <div class="assessment-block">
+              <h3 class="block-heading">Next-Step Recommendation</h3>
+              <p id="assessment-recommendation" class="recommendation-box"></p>
+            </div>
+
+            <div id="solution-block" class="assessment-block" hidden>
+              <h3 id="solution-heading" class="block-heading">Reference Solution</h3>
+              <ol id="solution-steps" class="steps-list"></ol>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Teach, Don't Tell · Binary Search Learning Companion</span>
+        <span>No personal learner data is collected or stored.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/practice.js"></script>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn Binary Search — Teach, Don't Tell</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a class="nav-brand" href="/">
+          <span class="brand-mark" aria-hidden="true">BS</span>
+          <span class="brand-text-group">
+            <span class="brand-name">Teach, Don't Tell</span>
+            <span class="brand-tag">Binary Search Studio</span>
+          </span>
+        </a>
+        <button
+          id="nav-toggle-btn"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav-links"
+        >
+          Menu
+        </button>
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a class="nav-link" href="/">Home</a></li>
+          <li><a class="nav-link is-active" href="/learn" aria-current="page">Learn</a></li>
+          <li><a class="nav-link" href="/visualizer">Visualizer</a></li>
+          <li><a class="nav-link" href="/thinkfirst">ThinkFirst AI</a></li>
+          <li><a class="nav-link" href="/practice">Practice</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="main-content" class="page-container">
+      <header>
+        <p class="eyebrow">Structured Learning Journey</p>
+        <h1 class="editorial-h1">How Binary Search Works</h1>
+        <p class="editorial-lead">
+          Binary Search finds a target in a sorted array by repeatedly inspecting the middle element and eliminating half of the remaining candidates.
+        </p>
+      </header>
+
+      <div class="learn-grid">
+        <article class="learn-card">
+          <span class="difficulty-pill" style="align-self: flex-start;">Concept 1</span>
+          <h2 class="card-title">The Sorted-Array Requirement</h2>
+          <p class="body-copy">
+            Binary Search only works when elements are ordered. If <code>arr[mid] &lt; target</code>, sorting guarantees every element to the left of <code>mid</code> is also smaller than <code>target</code>—so discarding the entire left half is safe.
+          </p>
+          <div class="diagram-box" aria-label="Sorted array elimination diagram">
+            <svg class="diagram-svg" viewBox="0 0 360 88" role="img" aria-label="Sorted array showing left half discarded when 23 is less than 31">
+              <rect x="6" y="18" width="36" height="36" rx="5" fill="#e5dff2" stroke="#c5b9df" />
+              <text x="24" y="41" text-anchor="middle" font-size="12" fill="#6c6680">3</text>
+              <rect x="46" y="18" width="36" height="36" rx="5" fill="#e5dff2" stroke="#c5b9df" />
+              <text x="64" y="41" text-anchor="middle" font-size="12" fill="#6c6680">8</text>
+              <rect x="86" y="18" width="36" height="36" rx="5" fill="#e5dff2" stroke="#c5b9df" />
+              <text x="104" y="41" text-anchor="middle" font-size="12" fill="#6c6680">12</text>
+              <rect x="126" y="18" width="36" height="36" rx="5" fill="#e5dff2" stroke="#c5b9df" />
+              <text x="144" y="41" text-anchor="middle" font-size="12" fill="#6c6680">17</text>
+              <rect x="166" y="18" width="36" height="36" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+              <text x="184" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">23</text>
+              <rect x="206" y="18" width="36" height="36" rx="5" fill="#ede7fa" stroke="#5736b5" stroke-width="1.5" />
+              <text x="224" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1b27">31</text>
+              <rect x="246" y="18" width="36" height="36" rx="5" fill="#ede7fa" stroke="#5736b5" stroke-width="1.5" />
+              <text x="264" y="41" text-anchor="middle" font-size="12" fill="#1d1b27">38</text>
+              <rect x="286" y="18" width="36" height="36" rx="5" fill="#ede7fa" stroke="#5736b5" stroke-width="1.5" />
+              <text x="304" y="41" text-anchor="middle" font-size="12" fill="#1d1b27">42</text>
+              <rect x="326" y="18" width="28" height="36" rx="5" fill="#ede7fa" stroke="#5736b5" stroke-width="1.5" />
+              <text x="340" y="41" text-anchor="middle" font-size="12" fill="#1d1b27">56</text>
+              <text x="95" y="75" text-anchor="middle" font-size="11" fill="#6c6680">Discarded (&lt;= 23)</text>
+              <text x="280" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#5736b5">Remaining [5..8]</text>
+            </svg>
+          </div>
+          <a class="pillar-link" href="/visualizer">See it live in the Visualizer →</a>
+        </article>
+
+        <article class="learn-card">
+          <span class="difficulty-pill" style="align-self: flex-start;">Concept 2</span>
+          <h2 class="card-title">Low, Mid &amp; High Pointers</h2>
+          <p class="body-copy">
+            We track the active candidate interval <code>[low, high]</code>. At each step while <code>low &lt;= high</code>, we compute:
+          </p>
+          <p class="recommendation-box"><code>mid = Math.floor((low + high) / 2)</code></p>
+          <p class="body-copy">
+            <code>low</code> marks the leftmost candidate index, <code>high</code> marks the rightmost candidate index, and <code>mid</code> splits the interval cleanly in two.
+          </p>
+          <a class="pillar-link" href="/thinkfirst">Test your intuition in ThinkFirst AI →</a>
+        </article>
+
+        <article class="learn-card">
+          <span class="difficulty-pill" style="align-self: flex-start;">Concept 3</span>
+          <h2 class="card-title">Binary Search Decision Flow</h2>
+          <div class="diagram-box">
+            <svg class="diagram-svg" viewBox="0 0 360 155" role="img" aria-label="Decision flow for comparing arr[mid] with target">
+              <rect x="95" y="8" width="170" height="32" rx="6" fill="#5736b5" />
+              <text x="180" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Compare arr[mid] vs target</text>
+
+              <line x1="120" y1="40" x2="60" y2="75" stroke="#5736b5" stroke-width="1.5" />
+              <line x1="180" y1="40" x2="180" y2="75" stroke="#10b981" stroke-width="1.5" />
+              <line x1="240" y1="40" x2="300" y2="75" stroke="#5736b5" stroke-width="1.5" />
+
+              <rect x="8" y="75" width="104" height="62" rx="6" fill="#ffffff" stroke="#c5b9df" />
+              <text x="60" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1d1b27">arr[mid] &lt; target</text>
+              <text x="60" y="114" text-anchor="middle" font-size="11" fill="#5736b5">low = mid + 1</text>
+              <text x="60" y="129" text-anchor="middle" font-size="10" fill="#6c6680">Discard left half</text>
+
+              <rect x="128" y="75" width="104" height="62" rx="6" fill="#ecfdf5" stroke="#a7f3d0" />
+              <text x="180" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">arr[mid] === target</text>
+              <text x="180" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Return mid</text>
+              <text x="180" y="129" text-anchor="middle" font-size="10" fill="#065f46">Target found</text>
+
+              <rect x="248" y="75" width="104" height="62" rx="6" fill="#ffffff" stroke="#c5b9df" />
+              <text x="300" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1d1b27">arr[mid] &gt; target</text>
+              <text x="300" y="114" text-anchor="middle" font-size="11" fill="#5736b5">high = mid - 1</text>
+              <text x="300" y="129" text-anchor="middle" font-size="10" fill="#6c6680">Discard right half</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="learn-card">
+          <span class="difficulty-pill" style="align-self: flex-start;">Concept 4</span>
+          <h2 class="card-title">Time &amp; Space Complexity Intuition</h2>
+          <p class="body-copy">
+            Each comparison halves the remaining search space: <code>n → n/2 → n/4 → ... → 1</code>. For 1,000,000 elements, Linear Search may take 1,000,000 checks while Binary Search needs at most <strong>20</strong>.
+          </p>
+          <div class="diagram-box">
+            <svg class="diagram-svg" viewBox="0 0 360 95" role="img" aria-label="Halving bars showing O(log n) reduction">
+              <text x="6" y="20" font-size="11" fill="#433e54">Step 0 (n)</text>
+              <rect x="85" y="9" width="265" height="14" rx="4" fill="#5736b5" />
+              <text x="6" y="45" font-size="11" fill="#433e54">Step 1 (n/2)</text>
+              <rect x="85" y="34" width="132" height="14" rx="4" fill="#7556d6" />
+              <text x="6" y="70" font-size="11" fill="#433e54">Step 2 (n/4)</text>
+              <rect x="85" y="59" width="66" height="14" rx="4" fill="#9a82e3" />
+              <text x="85" y="90" font-size="11" font-weight="700" fill="#5736b5">Iterative Time: O(log n) · Space: O(1)</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="learn-card">
+          <span class="difficulty-pill" style="align-self: flex-start;">Concept 5</span>
+          <h2 class="card-title">Boundary Conditions &amp; Common Mistakes</h2>
+          <ol class="steps-list">
+            <li><strong>Forgetting +1 / -1:</strong> Setting <code>low = mid</code> or <code>high = mid</code> can cause an infinite loop when <code>low === high</code>.</li>
+            <li><strong>Using <code>low &lt; high</code> instead of <code>low &lt;= high</code>:</strong> Skips the final single-element check when <code>low === high</code>.</li>
+            <li><strong>Confusing index vs. value:</strong> Binary Search returns the 0-based <em>index</em> (or <code>-1</code> if absent), not <code>arr[mid]</code>.</li>
+          </ol>
+          <p class="pitfall-box">
+            <strong>Absent Targets:</strong> When <code>target</code> is not in the array, <code>low</code> eventually crosses <code>high</code> (<code>low &gt; high</code>) and the loop returns <code>-1</code>.
+          </p>
+          <a class="pillar-link" href="/practice">Practice the Official Challenge →</a>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Teach, Don't Tell · Binary Search Learning Companion</span>
+        <span>No personal learner data is collected or stored.</span>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { initNavigation } from "/shared.js";
+      initNavigation();
+    </script>
+  </body>
+</html>
